@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Duxtirimga maxsus</title>
+<meta name="claude:search" content="A romantic interactive letter in Uzbek for a doctor sweetheart. The viewer opens an envelope, sees a beating particle heart with a heartbeat line, a playful diagnosis and love prescription, then a question.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2a0a2e;--bg2:#0f0620;--fg:#fff3f6;--hot:#ff4d7d;--gold:#ffd59e;--paper:#fff6ee;--ink:#4a1830;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 15%,var(--bg),var(--bg2) 70%) var(--bg2);color:var(--fg);font:1.05rem/1.7 Lora,Georgia,serif;text-align:center;overflow-x:hidden}
+main{position:relative;max-width:32rem;margin:auto;padding:1.5rem 1rem 4rem}
+h1,h2{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.2;margin:.5rem 0;color:var(--gold)}
+h1{font-size:3rem}h2{font-size:2.2rem}
+button{font:inherit;border:0;border-radius:3rem;padding:.8rem 1.8rem;margin:.4rem;background:var(--hot);color:#22061a;cursor:pointer;box-shadow:0 0 25px #ff4d7d88;transition:transform .25s}
+#env{display:block;margin:2rem auto;width:min(17rem,80%);background:none;box-shadow:none;padding:0;animation:float 2.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+canvas{display:block;width:100%}
+#heart{aspect-ratio:1/.9}
+svg{width:100%}
+#ecg{stroke-dasharray:900;animation:ecg 2.4s linear infinite;filter:drop-shadow(0 0 6px var(--hot))}
+@keyframes ecg{from{stroke-dashoffset:900}to{stroke-dashoffset:-900}}
+.paper{background:var(--paper);color:var(--ink);border-radius:6px;padding:1.3rem;margin:2.5rem 0;text-align:left;box-shadow:0 15px 40px #0008;transform:rotate(-1deg)}
+.paper h2{color:#b0174b;text-align:center}
+.paper li{margin:.5rem 0}
+.r{opacity:0;transform:translateY(25px);transition:1s}.r.on{opacity:1;transform:none}
+#no{background:#ffffff22;color:var(--fg);box-shadow:none}
+.fall{position:fixed;top:-2rem;color:var(--hot);pointer-events:none;animation:fall 4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fall{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section id="start">
+<h1>Duxtirimga</h1>
+<p>Sizga shoshilinch xat keldi. Bemorning ahvoli jiddiy…</p>
+<button id="env" aria-label="Konvertni ochish">
+<svg viewBox="0 0 200 140"><rect x="4" y="4" width="192" height="132" rx="10" fill="#fff6ee"/><path d="M4 12L100 85L196 12M4 132L75 66M196 132L125 66" fill="none" stroke="#d9a7b5" stroke-width="3"/><path d="M100 108C60 82 75 52 100 71C125 52 140 82 100 108Z" fill="#ff4d7d"/></svg>
+</button>
+<p><i>Ochish uchun konvertni bosing</i></p>
+</section>
+<section id="love" hidden>
+<h1>Duxtirim mening</h1>
+<canvas id="heart" width="600" height="540" aria-label="Urib turgan yurak"></canvas>
+<svg viewBox="0 0 400 60" aria-hidden="true"><path id="ecg" d="M0 30H90L105 12L120 52L135 30H240L255 4L272 56L286 30H400" fill="none" stroke="#ff4d7d" stroke-width="3"/></svg>
+<p>Buni ko‘ryapsizmi, duxtirim? Sizni o‘ylaganda yuragim shunday uradi.</p>
+<div class="paper r"><h2>Tashxis</h2>
+<p><b>Bemor:</b> sizning dasturchingiz<br><b>Shikoyati:</b> kod yozsa ham, ovqat yesa ham faqat sizni o‘ylaydi<br><b>Xulosa:</b> og‘ir darajadagi sevgi. Davosi yo‘q, bemor davolanishni xohlamaydi ham.</p></div>
+<div class="paper r"><h2>Retsept</h2>
+<ol><li>Ertalab: bitta tabassumingiz, och qoringa.</li><li>Tushda: “ovqatlandingizmi?” degan xabaringiz.</li><li>Kechqurun: ovozingiz, kamida o‘n daqiqa.</li><li>Muddati: bir umr.</li></ol></div>
+<div class="r"><h2>Jonim duxtirim</h2>
+<p>Siz odamlarga shifo berasiz. Menga esa borligingizning o‘zi shifo. Charchagan kunlaringizda yodingizda tursin: sizdan cheksiz faxrlanadigan bir odam bor.</p></div>
+<div class="r" id="ask"><h2>Meni umrbod davolaysizmi?</h2>
+<button id="yes">Ha, davolayman</button> <button id="no">Yo‘q</button></div>
+<div id="end" hidden><h2>Bemor baxtli!</h2><p>Qabul bir umrga yozildi. Sizni juda yaxshi ko‘raman, duxtirim ❤</p></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id),c=$('heart').getContext('2d');
+const P=Array.from({length:800},(_,i)=>{const t=Math.random()*6.283,k=i%2?1:Math.sqrt(Math.random());
+return{x:Math.random()*600,y:Math.random()*540,hx:256*Math.sin(t)**3*k,hy:-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*16*k,
+s:2+Math.random()*3,col:['#ff4d7d','#ff86a8','#ffd59e'][i%7?i%2:2]}});
+function draw(ms){c.clearRect(0,0,600,540);const b=1+.07*Math.max(0,Math.sin(ms/190))**4;
+for(const p of P){p.x+=(300+p.hx*b-p.x)*.035;p.y+=(240+p.hy*b-p.y)*.035;c.fillStyle=p.col;c.beginPath();c.arc(p.x,p.y,p.s,0,7);c.fill()}
+requestAnimationFrame(draw)}
+function rain(n){for(let i=0;i<n;i++){const s=document.createElement('span');s.className='fall';s.textContent='❤';
+s.style.left=Math.random()*95+'vw';s.style.fontSize=1+Math.random()*1.5+'rem';s.style.animationDelay=Math.random()*2+'s';
+document.body.append(s);setTimeout(()=>s.remove(),6500)}}
+$('env').onclick=()=>{$('start').hidden=true;$('love').hidden=false;scrollTo(0,0);rain(30);requestAnimationFrame(draw);
+const o=new IntersectionObserver(a=>a.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.2});
+document.querySelectorAll('.r').forEach(e=>o.observe(e))};
+let n=0;
+$('no').onclick=()=>{n++;$('no').style.transform=`translate(${(n%2?-1:1)*50}px,${20+n%3*15}px)`;
+$('no').textContent=['Xato tashxis','Rostdanmi?','Yana o‘ylang'][n%3];$('yes').style.transform=`scale(${1+Math.min(n,4)*.1})`};
+$('yes').onclick=()=>{$('ask').hidden=true;$('end').hidden=false;rain(80)};
+</script>
+</body>
+</html>
